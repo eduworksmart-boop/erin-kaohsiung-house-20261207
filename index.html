@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>高雄找房</title>
 <style>
-:root{font-family:system-ui,"Noto Sans TC",sans-serif;color:#142f2b;background:#f6f8f6}*{box-sizing:border-box}body{margin:0}a{color:#08664e}header{background:#103d35;color:white;padding:44px max(24px,calc((100% - 1120px)/2));}header p{color:#cde7db;margin-bottom:0}h1{margin:0;font-size:clamp(2.4rem,7vw,4.2rem);letter-spacing:.06em}main{max-width:1168px;margin:auto;padding:24px}.criteria{margin:0 0 24px;padding:16px;background:#e5efe9;border-radius:10px;line-height:1.65}.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.filters label{display:grid;gap:5px}select{border:1px solid #abbeb5;border-radius:7px;padding:9px 34px 9px 10px;background:white;color:inherit;font:inherit}.count{margin-left:auto;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:16px}article{padding:18px;border:1px solid #d8e4dc;border-radius:12px;background:#fff;overflow-wrap:anywhere}article h2{font-size:1.11rem;margin:.45rem 0}.price{font-size:1.4rem;color:#08664e;font-weight:800;margin:.4rem 0}.meta{color:#405d55;font-size:.9rem;line-height:1.65}.missing{color:#764402;background:#fff0d8;padding:6px 8px;border-radius:6px;font-size:.875rem}.status{font-size:.9rem;line-height:1.65;color:#405d55;margin:18px 0}.empty{padding:30px 0}footer{margin:28px 0;color:#405d55;font-size:.9rem}button{padding:10px 16px;border:1px solid #abbeb5;border-radius:7px;background:white;color:inherit;font:inherit;cursor:pointer}
+:root{font-family:system-ui,"Noto Sans TC",sans-serif;color:#142f2b;background:#f6f8f6}*{box-sizing:border-box}body{margin:0}a{color:#08664e}header{background:#103d35;color:white;padding:44px max(24px,calc((100% - 1120px)/2));}header p{color:#cde7db;margin-bottom:0}h1{margin:0;font-size:clamp(2.4rem,7vw,4.2rem);letter-spacing:.06em}main{max-width:1168px;margin:auto;padding:24px}.criteria{margin:0 0 24px;padding:16px;background:#e5efe9;border-radius:10px;line-height:1.65}.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.filters label{display:grid;gap:5px}select{border:1px solid #abbeb5;border-radius:7px;padding:9px 34px 9px 10px;background:white;color:inherit;font:inherit}.count{margin-left:auto;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:16px}article{padding:18px;border:1px solid #d8e4dc;border-radius:12px;background:#fff;overflow-wrap:anywhere}article h2{font-size:1.11rem;margin:.45rem 0}.price{font-size:1.4rem;color:#08664e;font-weight:800;margin:.4rem 0}.meta{color:#405d55;font-size:.9rem;line-height:1.65}.missing{color:#764402;background:#fff0d8;padding:6px 8px;border-radius:6px;font-size:.875rem}.status{font-size:.9rem;line-height:1.65;color:#405d55;margin:18px 0}.card-links{display:flex;flex-wrap:wrap;align-items:center;column-gap:18px;row-gap:8px}.card-links a{display:inline-flex;align-items:center;min-height:44px}.empty{padding:30px 0}footer{margin:28px 0;color:#405d55;font-size:.9rem}button{padding:10px 16px;border:1px solid #abbeb5;border-radius:7px;background:white;color:inherit;font:inherit;cursor:pointer}
 </style></head><body>
 <header><h1>高雄找房</h1><p>一般售屋與法拍屋</p></header>
 <main><p class="criteria">含坡道平面車位 ≤ 1,500 萬 ・ 主建物 ≥ 15 坪 ・ 至少兩房 ・ 屋齡 ≤ 20 年<br>全棟 15 樓以上優先排序，低樓層大樓也列入。</p>
@@ -37,12 +37,25 @@ function show(){
     r.floors==null?'總樓層待確認':r.floors+' 樓大樓'+(r.floor?'／物件 '+r.floor+' 樓':''),
   ].join(' ・ '),'meta'));
   if(r.type==='auction'){
-   card.append(element('div',[r.auctionDate,r.round,r.handover].filter(Boolean).join(' ・ '),'meta'));
+   card.append(element('div',[r.auctionDate,r.auctionTime?'投標 '+r.auctionTime:'',r.round,r.handover].filter(Boolean).join(' ・ '),'meta'));
 
   }
   if(r.missing.length)card.append(element('p','待確認：'+r.missing.join('、'),'missing'));
   else card.append(element('p','符合條件 ・ 坡道平面車位','meta'));
-  const link=element('a',r.type==='sale'?'查看原始物件':'查看案件明細');link.href=r.url;if(r.type==='sale'){link.target='_blank';link.rel='noopener';}card.append(link);fragment.append(card);
+  const links=element('div','','card-links');
+  const link=element('a',r.type==='sale'?'查看原始物件':'查看案件明細');
+  link.href=r.url;
+  if(r.type==='sale'){link.target='_blank';link.rel='noopener';}
+  links.append(link);
+  if(r.bulletinUrl){
+   const pdf=element('a','二拍公告 PDF');
+   pdf.href=r.bulletinUrl;
+   pdf.target='_blank';
+   pdf.rel='noopener';
+   links.append(pdf);
+  }
+  card.append(links);
+  fragment.append(card);
  }
  if(!items.length)fragment.append(element('p','這個篩選範圍目前沒有可顯示的結果。','empty'));
  byId('results').replaceChildren(fragment);
