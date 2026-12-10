@@ -1,0 +1,63 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>高雄找房</title>
+<style>
+:root{font-family:system-ui,"Noto Sans TC",sans-serif;color:#142f2b;background:#f6f8f6}*{box-sizing:border-box}body{margin:0}a{color:#08664e}header{background:#103d35;color:white;padding:44px max(24px,calc((100% - 1120px)/2));}header p{color:#cde7db;margin-bottom:0}h1{margin:0;font-size:clamp(2.4rem,7vw,4.2rem);letter-spacing:.06em}main{max-width:1168px;margin:auto;padding:24px}.criteria{margin:0 0 24px;padding:16px;background:#e5efe9;border-radius:10px;line-height:1.65}.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.filters label{display:grid;gap:5px}select{border:1px solid #abbeb5;border-radius:7px;padding:9px 34px 9px 10px;background:white;color:inherit;font:inherit}.count{margin-left:auto;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:16px}article{padding:18px;border:1px solid #d8e4dc;border-radius:12px;background:#fff;overflow-wrap:anywhere}article h2{font-size:1.11rem;margin:.45rem 0}.price{font-size:1.4rem;color:#08664e;font-weight:800;margin:.4rem 0}.meta{color:#405d55;font-size:.9rem;line-height:1.65}.missing{color:#764402;background:#fff0d8;padding:6px 8px;border-radius:6px;font-size:.875rem}.status{font-size:.9rem;line-height:1.65;color:#405d55;margin:18px 0}.empty{padding:30px 0}footer{margin:28px 0;color:#405d55;font-size:.9rem}button{padding:10px 16px;border:1px solid #abbeb5;border-radius:7px;background:white;color:inherit;font:inherit;cursor:pointer}
+</style></head><body>
+<header><h1>高雄找房</h1><p>一般售屋與法拍屋</p></header>
+<main><p class="criteria">含坡道平面車位 ≤ 1,500 萬 ・ 主建物 ≥ 15 坪 ・ 至少兩房 ・ 屋齡 ≤ 20 年<br>全棟 15 樓以上優先排序，低樓層大樓也列入。</p>
+<div class="filters">
+<label>類型<select id="type"><option value="">全部</option><option value="sale">一般售屋</option><option value="auction">法拍屋</option></select></label>
+<label>行政區<select id="district"><option value="">全部區域</option></select></label>
+<label>條件確認<select id="match"><option value="">全部</option><option value="yes">符合</option><option value="pending">待確認</option></select></label>
+<span class="count" id="count" aria-live="polite"></span></div>
+<div id="status" class="status" aria-live="polite">讀取來源更新狀態…</div>
+<div id="results" class="grid"></div>
+<footer>法拍底價僅供初篩，拍賣範圍和開標狀態以正式公告為準。</footer>
+</main><script id="listings-data" type="application/json"><!-- LISTINGS_DATA --></script><script>
+const byId=id=>document.getElementById(id);
+if(new URLSearchParams(location.search).get('type')==='auction')byId('type').value='auction';
+for(const name of ['前金','鼓山','鹽埕','三民','左營','鳳山']) byId('district').add(new Option(name+'區',name));
+const formatDate=value=>new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',dateStyle:'medium',timeStyle:'short'}).format(new Date(value));
+let rows=[];
+function element(tag,text,cls) {
+ const node=document.createElement(tag);node.textContent=text;if(cls)node.className=cls;return node;
+}
+function show(){
+ const district=byId('district').value,type=byId('type').value,match=byId('match').value;
+ const items=rows.filter(r=>(!district||r.district===district)&&(!type||r.type===type)&&(!match||(match==='pending')===Boolean(r.missing.length)));
+ byId('count').textContent=items.length+' 筆';
+ const fragment=document.createDocumentFragment();
+ for(const r of items){
+  const card=document.createElement('article');
+  card.append(element('div',[r.district+'區',r.type==='sale'?'一般售屋':'法拍屋',r.change].filter(Boolean).join(' ・ '),'meta'),element('h2',r.title));
+  card.append(element('div',r.price==null?'價格待確認':r.price.toLocaleString('zh-TW')+' 萬'+(r.type==='auction'?'底價':''),'price'));
+  card.append(element('div',[
+    r.area==null?'主建物待確認':r.area+' 坪主建物',
+    r.rooms==null?'格局待確認':r.rooms+' 房',
+    r.age==null?'屋齡待確認':r.age+' 年',
+    r.floors==null?'總樓層待確認':r.floors+' 樓大樓'+(r.floor?'／物件 '+r.floor+' 樓':''),
+  ].join(' ・ '),'meta'));
+  if(r.type==='auction'){
+   card.append(element('div',[r.auctionDate,r.round,r.handover].filter(Boolean).join(' ・ '),'meta'));
+
+  }
+  if(r.missing.length)card.append(element('p','待確認：'+r.missing.join('、'),'missing'));
+  else card.append(element('p','符合條件 ・ 坡道平面車位','meta'));
+  const link=element('a',r.type==='sale'?'查看原始物件':'查看案件明細');link.href=r.url;if(r.type==='sale'){link.target='_blank';link.rel='noopener';}card.append(link);fragment.append(card);
+ }
+ if(!items.length)fragment.append(element('p','這個篩選範圍目前沒有可顯示的結果。','empty'));
+ byId('results').replaceChildren(fragment);
+}
+for(const id of ['district','type','match'])byId(id).addEventListener('change',show);
+try {
+ const data=JSON.parse(byId('listings-data').textContent);
+ rows=data.rows;
+ const status=byId('status');
+ status.replaceChildren(...[['sale','信義房屋'],['auction','透明房訊']].map(([key,title])=>{
+  const s=data.sources[key]||{};
+  return element('div',title+'｜'+(s.success?'最後成功更新 '+formatDate(s.success):'尚未成功更新')+(s.coverage?' ・ '+s.coverage:'')+(s.error?' ・ 最近更新失敗，保留上次資料':''));
+ }));
+ show();
+} catch {
+ byId('status').textContent='清單暫時無法讀取，請稍後重新載入。';
+}
+</script></body></html>
