@@ -1,9 +1,9 @@
 {
-  "day": "2026-12-15",
-  "attempt": "2026-12-15T01:02:25.655Z",
+  "day": "2026-12-16",
+  "attempt": "2026-12-15T20:31:09.341Z",
   "sources": {
     "auction": {
-      "success": "2026-12-15T01:02:25.655Z",
+      "success": "2026-12-15T20:31:09.341Z",
       "coverage": "透明房訊公開清單，高雄 500 萬以上的大樓／一樓分類"
     }
   },
@@ -71,38 +71,6 @@
       "change": "",
       "bulletinUrl": "https://tfasc.blob.core.windows.net/importbulletin/115%E9%9B%84%E9%87%91%E8%81%B7341_%282%29.pdf",
       "url": "/auctions/KSD_306437"
-    },
-    {
-      "id": "woo:CTD_305402",
-      "type": "auction",
-      "district": "左營",
-      "title": "橋頭地院 114正91888",
-      "location": "高雄市左營區先勝路96號15樓",
-      "listedBuildingArea": 41.1,
-      "parkingMentioned": true,
-      "auctionTime": "09:30",
-      "price": 768.2,
-      "priceIncludesParking": false,
-      "parking": null,
-      "rooms": null,
-      "area": null,
-      "age": 19,
-      "floor": "15",
-      "floors": 15,
-      "court": "橋頭地院",
-      "caseNumber": "114正91888",
-      "round": "四拍",
-      "handover": "點交",
-      "auctionDate": "2026-12-15",
-      "missing": [
-        "含車位總價",
-        "坡道平面車位及隨售範圍",
-        "房數",
-        "主建物坪數"
-      ],
-      "change": "",
-      "bulletinUrl": null,
-      "url": "/auctions/CTD_305402"
     },
     {
       "id": "woo:KSD_306850",
