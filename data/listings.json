@@ -1,45 +1,13 @@
 {
-  "day": "2026-12-16",
-  "attempt": "2026-12-15T20:31:09.341Z",
+  "day": "2026-12-17",
+  "attempt": "2026-12-17T00:56:09.778Z",
   "sources": {
     "auction": {
-      "success": "2026-12-15T20:31:09.341Z",
+      "success": "2026-12-17T00:56:09.778Z",
       "coverage": "透明房訊公開清單，高雄 500 萬以上的大樓／一樓分類"
     }
   },
   "rows": [
-    {
-      "id": "woo:KSD_306021",
-      "type": "auction",
-      "district": "鳳山",
-      "title": "高雄地院 115職酉287一金",
-      "location": "高雄市鳳山區建國路三段59號5樓",
-      "listedBuildingArea": 46.1,
-      "parkingMentioned": true,
-      "auctionTime": "10:30",
-      "price": 665.7,
-      "priceIncludesParking": false,
-      "parking": null,
-      "rooms": null,
-      "area": null,
-      "age": 19,
-      "floor": "5",
-      "floors": 28,
-      "court": "高雄地院",
-      "caseNumber": "115職酉287一金",
-      "round": "四拍",
-      "handover": "點交",
-      "auctionDate": "2026-12-16",
-      "missing": [
-        "含車位總價",
-        "坡道平面車位及隨售範圍",
-        "房數",
-        "主建物坪數"
-      ],
-      "change": "",
-      "bulletinUrl": null,
-      "url": "/auctions/KSD_306021"
-    },
     {
       "id": "woo:KSD_306437",
       "type": "auction",
@@ -103,6 +71,38 @@
       "change": "",
       "bulletinUrl": null,
       "url": "/auctions/KSD_306850"
+    },
+    {
+      "id": "woo:CTD_306678",
+      "type": "auction",
+      "district": "左營",
+      "title": "橋頭地院 115育20606",
+      "location": "高雄市左營區桃子園路22號9樓-10",
+      "listedBuildingArea": 41.8,
+      "parkingMentioned": true,
+      "auctionTime": "09:30",
+      "price": 1320,
+      "priceIncludesParking": false,
+      "parking": null,
+      "rooms": null,
+      "area": null,
+      "age": 6,
+      "floor": "9",
+      "floors": null,
+      "court": "橋頭地院",
+      "caseNumber": "115育20606",
+      "round": "二拍",
+      "handover": "點交",
+      "auctionDate": "2027-01-05",
+      "missing": [
+        "含車位總價",
+        "坡道平面車位及隨售範圍",
+        "房數",
+        "主建物坪數"
+      ],
+      "change": "新出現",
+      "bulletinUrl": null,
+      "url": "/auctions/CTD_306678"
     }
   ],
   "revision": 2
