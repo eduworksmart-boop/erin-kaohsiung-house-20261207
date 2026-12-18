@@ -1,9 +1,9 @@
 {
-  "day": "2026-12-17",
-  "attempt": "2026-12-17T00:56:09.778Z",
+  "day": "2026-12-18",
+  "attempt": "2026-12-18T01:00:13.750Z",
   "sources": {
     "auction": {
-      "success": "2026-12-17T00:56:09.778Z",
+      "success": "2026-12-18T01:00:13.750Z",
       "coverage": "透明房訊公開清單，高雄 500 萬以上的大樓／一樓分類"
     }
   },
@@ -73,6 +73,38 @@
       "url": "/auctions/KSD_306850"
     },
     {
+      "id": "woo:KSD_306364",
+      "type": "auction",
+      "district": "鹽埕",
+      "title": "高雄地院 115意45605一",
+      "location": "高雄市鹽埕區七賢三路1號14樓-9",
+      "listedBuildingArea": 40.9,
+      "parkingMentioned": true,
+      "auctionTime": "09:30",
+      "price": 947.2,
+      "priceIncludesParking": false,
+      "parking": null,
+      "rooms": null,
+      "area": null,
+      "age": 19,
+      "floor": "14",
+      "floors": null,
+      "court": "高雄地院",
+      "caseNumber": "115意45605一",
+      "round": "三拍",
+      "handover": "點交",
+      "auctionDate": "2027-01-14",
+      "missing": [
+        "含車位總價",
+        "坡道平面車位及隨售範圍",
+        "房數",
+        "主建物坪數"
+      ],
+      "change": "新出現",
+      "bulletinUrl": null,
+      "url": "/auctions/KSD_306364"
+    },
+    {
       "id": "woo:CTD_306678",
       "type": "auction",
       "district": "左營",
@@ -100,7 +132,7 @@
         "房數",
         "主建物坪數"
       ],
-      "change": "新出現",
+      "change": "",
       "bulletinUrl": null,
       "url": "/auctions/CTD_306678"
     }
